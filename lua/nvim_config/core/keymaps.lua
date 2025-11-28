@@ -1,6 +1,7 @@
 vim.g.mapleader = " "
 
 local keymap = vim.keymap
+
 keymap.set("n", "<leader>nh", ":nohl<CR>", { desc = "Clear search highlights" })
 
 -- window navigation (windows options lead with <C-w> prefix)
@@ -10,6 +11,8 @@ vim.keymap.set("n", "<C-k>", "<C-w><C-k>", { desc = "Move focus to upper window"
 vim.keymap.set("n", "<C-j>", "<C-w><C-j>", { desc = "Move focus to lower window" })
 vim.keymap.set("n", "<leader>qq", ":qa<CR>", { desc = "Quit all" })
 
+keymap.set("n", "H", "<cmd>BufferLineCyclePrev<CR>")
+keymap.set("n", "L", "<cmd>BufferLineCycleNext<CR>")
 -- requires telescope.builtin
 -- local builtin = require("telescope.builtin")
 -- vim.keymap.set("n", "<leader>sh", builtin.help_tags, { desc = "[S]earch [H]elp" })

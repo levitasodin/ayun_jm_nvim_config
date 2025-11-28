@@ -2,13 +2,12 @@ return {
   'akinsho/bufferline.nvim',
   version = '*',
   dependencies = 'nvim-tree/nvim-web-devicons',
-  opts = {
-    options = {
-      mode = "tabs",
-      separator_style = "slant",
-    },
-  },
-  -- config = function()
-  --   require('bufferline').setup {}
-  -- end,
+
+  config = function()
+    require('bufferline').setup {
+      options = {
+        separator_style = "slant"
+      }
+    }
+  end,
 }
