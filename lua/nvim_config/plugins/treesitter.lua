@@ -1,52 +1,64 @@
+local ensure_installed = {
+  "python",
+  "json",
+  "javascript",
+  "yaml",
+  "html",
+  "css",
+  "markdown",
+  "markdown_inline",
+  "bash",
+  "lua",
+  "vim",
+  "dockerfile",
+  "gitignore",
+  "query",
+  "vimdoc",
+  "c",
+  "cpp"
+}
+
+-- filetypes to attach treesitter to; differs from parser names above
+-- (markdown_inline has no filetype of its own, vimdoc's filetype is "help")
+local ft_pattern = {
+  "python",
+  "json",
+  "javascript",
+  "yaml",
+  "html",
+  "css",
+  "markdown",
+  "bash",
+  "lua",
+  "vim",
+  "dockerfile",
+  "gitignore",
+  "query",
+  "help",
+  "c",
+  "cpp"
+}
+
 return {
   "nvim-treesitter/nvim-treesitter",
-  event = { "BufReadPre", "BufNewFile" },
+  branch = "main",
+  lazy = false,
   build = ":TSUpdate",
   dependencies = {
     "windwp/nvim-ts-autotag",
   },
   config = function()
-    local treesitter = require("nvim-treesitter.configs")
-    treesitter.setup({
-      highlight = {
-        enable = true,
-      },
-      indent = { enable = true },
-      autotag = {
-        enable = true
-      },
-      ensure_installed = {
-        "python",
-        "json",
-        "javascript",
-        "yaml",
-        "html",
-        "css",
-        "markdown",
-        "markdown_inline",
-        "bash",
-        "lua",
-        "vim",
-        "dockerfile",
-        "gitignore",
-        "query",
-        "vimdoc",
-        "c",
-        "cpp"
-      },
-      modules = {},
-      auto_install = true,
-      sync_install = false,
-      ignore_install = {},
-      incremental_selection = {
-        enable = true,
-        keymaps = {
-          init_selection = "<C-space>",
-          node_incremental = "<C-space>",
-          scope_incremental = false,
-          node_decremental = "<bs>"
-        }
-      }
+    require("nvim-treesitter").setup()
+    require("nvim-treesitter").install(ensure_installed)
+
+    vim.api.nvim_create_autocmd("FileType", {
+      pattern = ft_pattern,
+      callback = function()
+        vim.treesitter.start()
+        vim.bo.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+      end,
     })
+
+    require("nvim-ts-autotag").setup()
   end,
 }
